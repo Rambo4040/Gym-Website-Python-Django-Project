@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Order Success</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            color: black;
+            margin-bottom: 20px;
+        }
+
+        h2,
+        h3 {
+            margin-top: 20px;
+            color: #555;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            background: #f9f9f9;
+            margin: 5px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            color: #fff;
+            background: #5cb85c;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #4cae4c;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .btn {
+                font-size: 14px;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Payment Successful!</h1>
+        <p>Thank you for your order, {{ session }}. Your order has been placed successfully.</p>
+
+        <h2>Order Details</h2>
+        <p><strong>Order Number:</strong> {{ orderobj.ordernumber }}</p>
+        <p><strong>Transaction ID:</strong> {{ paymentobj.transactionid }}</p>
+        <p><strong>Order Date:</strong> {{ orderobj.orderdate }}</p>
+        <p><strong>Order Status:</strong> {{ paymentobj.paymentstatus }}</p>
+
+        <h3>Items in your cart:</h3>
+        <ul>
+            {% for item in cart_items %}
+            <li>{{ item.card.title }} - Quantity: {{ item.quantity }} - Total: ₹{{ item.card.total_price }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Additional features in your cart:</h3>
+        <ul>
+            {% for feature in cart_features %}
+            <li>{{ feature.feature.title }} - Price: ₹{{ feature.feature.price }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Total Bill: ₹{{ total_amount }}</h3>
+
+        <a href="{% url 'home' %}">Back to Home</a>
+
+    </div>
+</body>
+
+</html>

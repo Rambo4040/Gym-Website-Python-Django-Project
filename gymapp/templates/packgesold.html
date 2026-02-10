@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packges</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+        }
+
+        .membership-section {
+            text-align: center;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .membership-selection button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            background-color: #007BFF;
+            color: #fff;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .membership-selection button:hover {
+            background-color: #0056b3;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 10px;
+            padding: 20px;
+            width: 300px;
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 8px 8px 0 0;
+            transition: transform 0.3s;
+        }
+
+        .card h2 {
+            margin: 10px 0;
+            font-size: 1.5em;
+            color: #333;
+        }
+
+        .card p {
+            font-size: 1em;
+            color: #666;
+        }
+
+        .card button {
+            padding: 10px 15px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            background-color: #28a745;
+            color: #fff;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .card button:hover {
+            background-color: #218838;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <section class="membership-section">
+        <h1>Select Membership Type</h1>
+        <div class="membership-selection">
+            <button onclick="showCards('silver')">Silver Membership</button>
+            <button onclick="showCards('gold')">Gold Membership</button>
+            <button onclick="showCards('diamond')">Diamond Membership</button>
+        </div>
+        <div class="cards-container" id="cards-container">
+            <!-- Cards will be inserted here based on selection -->
+        </div>
+    </section>
+
+    <script>
+        const cardsData = {
+            silver: [
+                { title: "Silver Card 1", image: "silver1.jpg", description: "Description for Silver Card 1" },
+                { title: "Silver Card 2", image: "silver2.jpg", description: "Description for Silver Card 2" },
+                { title: "Silver Card 3", image: "silver3.jpg", description: "Description for Silver Card 3" }
+            ],
+            gold: [
+                { title: "Gold Card 1", image: "gold1.jpg", description: "Description for Gold Card 1" },
+                { title: "Gold Card 2", image: "gold2.jpg", description: "Description for Gold Card 2" },
+                { title: "Gold Card 3", image: "gold3.jpg", description: "Description for Gold Card 3" }
+            ],
+            diamond: [
+                { title: "Diamond Card 1", image: "diamond1.jpg", description: "Description for Diamond Card 1" },
+                { title: "Diamond Card 2", image: "diamond2.jpg", description: "Description for Diamond Card 2" },
+                { title: "Diamond Card 3", image: "diamond3.jpg", description: "Description for Diamond Card 3" }
+            ]
+        };
+
+        function showCards(type) {
+            const cardsContainer = document.getElementById('cards-container');
+            cardsContainer.innerHTML = ''; // Clear existing cards
+
+            cardsData[type].forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card';
+                cardElement.innerHTML = `
+            <img src="${card.image}" alt="${card.title}">
+            <h2>${card.title}</h2>
+            <p>${card.description}</p>
+            <button onclick="addToCart('${card.title}')">Add to Cart</button>
+        `;
+                cardsContainer.appendChild(cardElement);
+            });
+        }
+
+        function addToCart(item) {
+            alert(item + " has been added to your cart.");
+        }
+    </script>
+</body>
+
+</html>
